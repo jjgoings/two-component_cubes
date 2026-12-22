@@ -26,7 +26,7 @@ class Cube:
         self.vspin   = vspin
         with open(filename,'r') as f:
            # Save comments (first two lines)
-           for i in xrange(2):
+           for i in range(2):
                self.comment.append(f.readline().strip('\n')) 
            # Grab number of atoms and the cubefile origin
            line = f.readline().split()
@@ -43,7 +43,7 @@ class Cube:
                                                     float(line[2]),
                                                     float(line[3])])
            # Grab atoms and coordinates 
-           for atom in xrange(self.natoms):
+           for atom in range(self.natoms):
                line = f.readline().split()
                self.atoms.append([line[0],line[1],line[2],line[3],line[4]])
            # Skip next line ... not sure what it means in new cubegen
@@ -63,27 +63,27 @@ class Cube:
                    for idx,v in enumerate(vals):
                        i = int(np.floor(idx/4))
                        if idx % 4 == 0:
-                           self.N[i/(self.ny*self.nz),
-                                     (i/self.nz)%self.ny,
+                           self.N[i//(self.ny*self.nz),
+                                     (i//self.nz)%self.ny,
                                       i%self.nz] = float(v)
                        elif idx % 4 == 1:
-                           self.Mx[i/(self.ny*self.nz),
-                                     (i/self.nz)%self.ny,
+                           self.Mx[i//(self.ny*self.nz),
+                                     (i//self.nz)%self.ny,
                                       i%self.nz] = float(v)
                        elif idx % 4 == 2:
-                           self.My[i/(self.ny*self.nz),
-                                     (i/self.nz)%self.ny,
+                           self.My[i//(self.ny*self.nz),
+                                     (i//self.nz)%self.ny,
                                       i%self.nz] = float(v)
                        elif idx % 4 == 3:
-                           self.Mz[i/(self.ny*self.nz),
-                                     (i/self.nz)%self.ny,
+                           self.Mz[i//(self.ny*self.nz),
+                                     (i//self.nz)%self.ny,
                                       i%self.nz] = float(v)
                
            elif len(vals) == self.nx*self.ny*self.nz:
                self.volRA = np.zeros((self.nx,self.ny,self.nz))
                for idx,v in enumerate(vals):
-                   self.volRA[idx/(self.ny*self.nz),
-                           (idx/self.nz)%self.ny,
+                   self.volRA[idx//(self.ny*self.nz),
+                           (idx//self.nz)%self.ny,
                             idx%self.nz] = float(v)
                self.volNorm = np.sqrt(self.volRA**2)
            elif len(vals) == 2*self.nx*self.ny*self.nz:
@@ -93,12 +93,12 @@ class Cube:
                for idx,v in enumerate(vals):
                    i = int(np.floor(idx/2))
                    if idx % 2 == 0:
-                       self.volRA[i/(self.ny*self.nz),
-                                 (i/self.nz)%self.ny,
+                       self.volRA[i//(self.ny*self.nz),
+                                 (i//self.nz)%self.ny,
                                   i%self.nz] = float(v)
                    elif idx % 2 == 1:
-                       self.volIA[i/(self.ny*self.nz),
-                                 (i/self.nz)%self.ny,
+                       self.volIA[i//(self.ny*self.nz),
+                                 (i//self.nz)%self.ny,
                                   i%self.nz] = float(v)
                self.volNorm = np.sqrt(self.volRA**2 +
                                       self.volIA**2 )
@@ -113,20 +113,20 @@ class Cube:
                for idx,v in enumerate(vals):
                    i = int(np.floor(idx/4))
                    if idx % 4 == 0:
-                       self.volRA[i/(self.ny*self.nz),
-                                 (i/self.nz)%self.ny,
+                       self.volRA[i//(self.ny*self.nz),
+                                 (i//self.nz)%self.ny,
                                   i%self.nz] = float(v)
                    elif idx % 4 == 1:
-                       self.volIA[i/(self.ny*self.nz),
-                                 (i/self.nz)%self.ny,
+                       self.volIA[i//(self.ny*self.nz),
+                                 (i//self.nz)%self.ny,
                                   i%self.nz] = float(v)
                    elif idx % 4 == 2:
-                       self.volRB[i/(self.ny*self.nz),
-                                 (i/self.nz)%self.ny,
+                       self.volRB[i//(self.ny*self.nz),
+                                 (i//self.nz)%self.ny,
                                   i%self.nz] = float(v)
                    elif idx % 4 == 3:
-                       self.volIB[i/(self.ny*self.nz),
-                                 (i/self.nz)%self.ny,
+                       self.volIB[i//(self.ny*self.nz),
+                                 (i//self.nz)%self.ny,
                                   i%self.nz] = float(v)
                self.volNorm = np.sqrt(self.volRA**2 +
                                       self.volRB**2 +
@@ -134,7 +134,7 @@ class Cube:
                                       self.volIB**2) 
        
            else:
-               raise NameError, "cube file not valid"
+               raise NameError("cube file not valid")
 
     def plot_property(self,prop=None):
         ''' This function will plot vector fields for you to enjoy. Right now,
@@ -169,7 +169,7 @@ class Cube:
         elif (self.vspin) and (prop == 'MAG'):
             import mayavi.mlab as mlab
             import matplotlib.pyplot as plt 
-            plt.quiver(self.Mx[:,self.ny/2,:],self.Mz[:,self.ny/2,:],scale=10.0)
+            plt.quiver(self.Mx[:,self.ny//2,:],self.Mz[:,self.ny//2,:],scale=10.0)
             plt.show()
             vol = mlab.flow(self.Mx,self.My,self.Mz,\
                 seed_resolution=25,\
@@ -249,9 +249,9 @@ class Cube:
                     atom[4]), file=f)
             if self.sign < 0:
                 print("    1    "+str(self.natoms),file=f)
-            for ix in xrange(self.nx):
-                for iy in xrange(self.ny):
-                    for iz in xrange(self.nz):
+            for ix in range(self.nx):
+                for iy in range(self.ny):
+                    for iz in range(self.nz):
                         print(" %.5e " % volume[ix,iy,iz],end="",file=f)
                         if (iz % 6 == 5):
                             print('',file=f)
